@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mac Practice App
 
-## Getting Started
+Macのショートカットキーとタイピングスキルを向上させるためのWebアプリケーション
 
-First, run the development server:
+## 機能
+
+### ショートカット練習
+- Macの主要なショートカットキーを学習
+- リアルタイムでキー入力を検出し、正誤判定
+- スコア追跡機能
+- カテゴリ別のショートカット（基本操作、ファイル操作、システム、ブラウザなど）
+
+### タイピング練習
+- 英語と日本語のテキストでタイピング練習
+- リアルタイムの文字単位フィードバック
+- WPM（Words Per Minute）測定
+- 正確性（Accuracy）測定
+
+## 技術スタック
+
+- **フレームワーク**: Next.js 15 (App Router)
+- **言語**: TypeScript
+- **スタイリング**: Tailwind CSS
+- **データベース**: Supabase（実装予定）
+- **デプロイ**: Vercel（予定）
+
+## セットアップ
+
+### 前提条件
+
+- Node.js 18以上
+- npm または yarn
+
+### インストール
 
 ```bash
+# リポジトリをクローン
+git clone https://github.com/YOUR_USERNAME/mac-practice-app.git
+cd mac-practice-app
+
+# 依存関係をインストール
+npm install
+
+# 開発サーバーを起動
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで [http://localhost:3000](http://localhost:3000) を開いて確認できます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 環境変数の設定（将来実装予定）
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# .env.local.exampleをコピー
+cp .env.local.example .env.local
 
-## Learn More
+# .env.localを編集してSupabaseの情報を追加
+```
 
-To learn more about Next.js, take a look at the following resources:
+## プロジェクト構成
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+mac-practice-app/
+├── app/
+│   ├── page.tsx              # ホームページ
+│   ├── shortcut/
+│   │   └── page.tsx          # ショートカット練習ページ
+│   └── typing/
+│       └── page.tsx          # タイピング練習ページ
+├── lib/
+│   └── supabase.ts           # Supabase設定
+├── docs/
+│   ├── SPECIFICATION.md      # 仕様書
+│   └── MAC_SHORTCUTS.md      # Macショートカット参照ドキュメント
+├── public/
+└── README.md
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ドキュメント
 
-## Deploy on Vercel
+- [仕様書](./docs/SPECIFICATION.md) - 詳細な仕様とロードマップ
+- [Macショートカット完全ガイド](./docs/MAC_SHORTCUTS.md) - Mac vs Windows比較表を含む
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 開発コマンド
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+# 開発サーバー起動
+npm run dev
+
+# プロダクションビルド
+npm run build
+
+# プロダクションサーバー起動
+npm start
+
+# Lintチェック
+npm run lint
+```
+
+## 今後の実装予定
+
+### Phase 1（明日実装予定）
+- [ ] Supabaseデータベースのセットアップ
+- [ ] ユーザー認証機能
+- [ ] スコアの永続化
+- [ ] 過去の成績表示
+
+### Phase 2（将来的な拡張）
+- [ ] ユーザープロフィール機能
+- [ ] 進捗グラフ・統計
+- [ ] カスタムショートカットセット
+- [ ] 難易度レベル設定
+- [ ] リーダーボード
+- [ ] ソーシャル機能（スコアシェア）
+
+## 貢献
+
+バグ報告や機能提案は、Issuesからお願いします。
+
+## ライセンス
+
+未定
+
+## 作成者
+
+Created with Next.js and TypeScript
+
+---
+
+**最終更新**: 2025-10-29
